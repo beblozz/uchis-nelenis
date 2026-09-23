@@ -16,3 +16,1854 @@
 ::-webkit-scrollbar {
   display: none;
 }
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+
+.navbar {
+  @apply fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
+}
+
+.navbar__inner {
+  @apply h-20 max-w-[1280px] mx-auto px-gutter flex items-center justify-between gap-space-md;
+}
+
+.navbar__brand-wrap {
+  @apply flex items-center gap-space-sm;
+}
+
+.navbar__brand {
+  @apply flex items-center gap-space-sm;
+}
+
+.navbar__logo {
+  @apply flex items-center justify-center w-10 h-10 rounded-xl bg-primary-container text-on-primary-container;
+}
+
+.navbar__titles {
+  @apply flex flex-col;
+}
+
+.navbar__title {
+  @apply font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none;
+}
+
+.navbar__subtitle {
+  @apply font-label-md text-label-md text-on-surface-variant;
+}
+
+.navbar__nav {
+  @apply hidden md:flex items-center gap-space-xs;
+}
+
+.navbar__nav-link {
+  @apply px-space-md py-space-xs rounded-lg font-title-md text-title-md transition-colors text-on-surface-variant;
+}
+
+.navbar__nav-link:hover {
+  @apply bg-surface-container-low text-on-surface;
+}
+
+.navbar__nav-link--active {
+  @apply bg-surface-container-high text-primary;
+}
+
+.navbar__actions {
+  @apply flex items-center gap-space-sm;
+}
+
+.navbar__user {
+  @apply flex items-center gap-space-xs pl-space-xs;
+}
+
+.navbar__user-name {
+  @apply hidden sm:inline font-label-lg text-label-lg text-on-surface-variant;
+}
+
+.navbar__avatar {
+  @apply w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-md font-label-md;
+}
+
+.navbar__logout-btn {
+  @apply p-space-2xs rounded-lg text-on-surface-variant transition-colors flex items-center justify-center;
+}
+
+.navbar__logout-btn:hover {
+  @apply bg-error-container text-on-error-container;
+}
+
+.navbar__guest-actions {
+  @apply hidden lg:flex items-center gap-space-xs;
+}
+
+.navbar__link-ghost {
+  @apply px-space-md py-space-xs rounded-lg font-label-lg text-label-lg text-on-surface-variant transition-colors;
+}
+
+.navbar__link-ghost:hover {
+  @apply bg-surface-container-low text-on-surface;
+}
+
+.navbar__link-solid {
+  @apply px-space-md py-space-xs rounded-lg font-label-lg text-label-lg bg-primary text-on-primary transition-colors;
+}
+
+.navbar__link-solid:hover {
+  @apply bg-secondary;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  @apply w-full bg-surface-container-low;
+}
+
+.footer__inner {
+  @apply max-w-[1280px] mx-auto px-gutter py-space-xl flex flex-col md:flex-row items-center justify-between gap-space-md;
+}
+
+.footer__brand-block {
+  @apply flex flex-col gap-space-2xs text-center md:text-left;
+}
+
+.footer__brand {
+  @apply font-headline-sm text-headline-sm text-primary;
+}
+
+.footer__copyright {
+  @apply font-body-sm text-body-sm text-on-surface-variant;
+}
+
+.footer__links {
+  @apply flex flex-wrap items-center justify-center gap-space-lg;
+}
+
+.footer__link {
+  @apply font-body-sm text-body-sm text-on-surface-variant;
+}
+
+/* ==========================================================================
+   Общие переиспользуемые паттерны (loading, alerts, утилиты)
+   ========================================================================== */
+
+/* Общие переиспользуемые паттерны, встречающиеся на нескольких страницах */
+
+.loading-screen {
+  @apply w-full min-h-screen flex items-center justify-center bg-surface;
+}
+
+.loading-screen__text {
+  @apply font-body-md text-body-md text-on-surface-variant;
+}
+
+.error-banner {
+  @apply rounded-lg bg-error-container text-on-error-container px-space-md py-space-sm text-body-md font-body-md;
+}
+
+.alert {
+  @apply mb-space-md rounded-lg text-body-sm font-body-sm px-space-sm py-space-xs;
+}
+
+.alert--error {
+  @apply bg-error-container text-on-error-container;
+}
+
+.alert--info {
+  @apply bg-surface-container-low text-on-surface-variant;
+}
+
+/* Иконки Material Symbols в "залитом" (filled) начертании */
+.icon-fill {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* Фиксированные значения прогресс-баров для демонстрационных виджетов */
+.progress-fill--2 {
+  width: 2%;
+}
+
+.progress-fill--78 {
+  width: 78%;
+}
+
+.animate-bounce-slow {
+  animation-duration: 4s;
+}
+
+/* ==========================================================================
+   Общие стили экранов входа/регистрации
+   ========================================================================== */
+
+/* Общие стили экранов входа/регистрации: карточка, поля ввода, соцкнопки */
+
+.auth-page {
+  @apply w-full bg-surface min-h-screen flex items-center justify-center p-gutter;
+}
+
+.auth-page__inner {
+  @apply flex flex-col w-full items-center justify-center py-space-xl px-gutter-sm sm:px-gutter relative;
+}
+
+.auth-blob {
+  @apply absolute rounded-full blur-3xl pointer-events-none -z-10;
+}
+
+.auth-blob--login-tl {
+  @apply -top-16 -left-16 w-80 h-80 bg-primary-fixed/30;
+}
+
+.auth-blob--login-br {
+  @apply -bottom-20 -right-16 w-96 h-96 bg-tertiary-fixed/30;
+}
+
+.auth-blob--register-tl {
+  @apply -top-12 -left-16 w-80 h-80 bg-secondary-fixed/40;
+}
+
+.auth-blob--register-br {
+  @apply top-1/2 -right-20 w-96 h-96 bg-tertiary-fixed/30;
+}
+
+.auth-back-link {
+  @apply inline-flex items-center gap-2 self-start mb-space-lg text-on-surface-variant transition-colors text-body-md font-label-lg;
+}
+
+.auth-back-link:hover {
+  @apply text-primary;
+}
+
+.auth-back-link__icon {
+  @apply text-[20px] transition-transform;
+}
+
+.auth-back-link:hover .auth-back-link__icon {
+  @apply -translate-x-1;
+}
+
+.auth-card {
+  @apply w-full bg-surface-container-lowest rounded-xl shadow-xl relative overflow-hidden;
+}
+
+.field-group {
+  @apply flex flex-col gap-1.5 text-left;
+}
+
+.field-label-row {
+  @apply flex items-center justify-between;
+}
+
+.field-label {
+  @apply text-body-md font-label-lg text-on-surface;
+}
+
+.field-input-wrap {
+  @apply relative flex items-center;
+}
+
+.field-icon {
+  @apply absolute left-3.5 text-outline text-[22px] pointer-events-none;
+}
+
+.field-input {
+  @apply w-full bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-lg font-body-md pl-11 pr-4 py-3 rounded-lg outline-none transition-all shadow-sm border border-outline-variant/60;
+}
+
+.field-input:focus {
+  @apply shadow-md bg-surface-bright;
+}
+
+.field-input--with-toggle {
+  @apply pr-11;
+}
+
+.field-toggle-btn {
+  @apply absolute right-3.5 text-outline transition-colors focus:outline-none;
+}
+
+.field-toggle-btn:hover {
+  @apply text-on-surface;
+}
+
+.field-checkbox {
+  @apply w-4 h-4 rounded text-primary accent-secondary focus:outline-none cursor-pointer;
+}
+
+.submit-btn {
+  @apply w-full mt-2 bg-secondary text-on-primary py-3.5 rounded-lg text-body-lg font-headline-sm transition-all transform active:scale-[0.99] shadow-md flex items-center justify-center gap-2 cursor-pointer;
+}
+
+.submit-btn:hover:not(:disabled) {
+  @apply bg-primary shadow-lg;
+}
+
+.submit-btn:disabled {
+  @apply opacity-70 cursor-not-allowed;
+}
+
+.submit-btn__icon {
+  @apply text-[20px] transition-transform;
+}
+
+.submit-btn:hover .submit-btn__icon {
+  @apply translate-x-1;
+}
+
+.divider {
+  @apply relative my-space-lg flex items-center justify-center;
+}
+
+.divider__line {
+  @apply w-full h-[1px] bg-surface-container-highest;
+}
+
+.divider__label {
+  @apply absolute bg-surface-container-lowest px-3 text-label-md font-label-md uppercase text-outline;
+}
+
+.social-grid {
+  @apply grid grid-cols-3 gap-space-xs;
+}
+
+.social-btn {
+  @apply flex items-center justify-center gap-2 py-3 px-3 bg-surface-container-low text-on-surface rounded-lg transition-colors shadow-sm;
+}
+
+.social-btn:hover {
+  @apply bg-surface-container;
+}
+
+.social-btn__label {
+  @apply text-body-sm font-label-lg hidden sm:inline;
+}
+
+.auth-switch {
+  @apply mt-space-lg text-center pt-space-xs;
+}
+
+.auth-switch__text {
+  @apply text-body-md font-body-md text-on-surface-variant;
+}
+
+.auth-switch__link {
+  @apply text-secondary font-headline-sm text-body-md transition-colors ml-1 underline decoration-secondary-fixed;
+}
+
+.auth-switch__link:hover {
+  @apply text-primary;
+}
+
+.auth-legal {
+  @apply mt-space-md flex items-center justify-center gap-6 text-outline text-body-sm font-label-md;
+}
+
+.auth-legal-copyright {
+  @apply mt-2 text-center text-outline text-body-sm font-label-md;
+}
+
+/* ==========================================================================
+   Страница входа (Login)
+   ========================================================================== */
+
+.login-card {
+  @apply p-space-lg sm:p-space-xl;
+}
+
+.login-header {
+  @apply flex flex-col items-center text-center mb-space-lg;
+}
+
+.login-logo {
+  @apply w-16 h-16 rounded-xl bg-surface-container-low flex items-center justify-center mb-space-sm shadow-sm relative;
+}
+
+.login-logo__svg {
+  @apply w-10 h-10 transform transition-transform duration-300;
+}
+
+.login-logo:hover .login-logo__svg {
+  @apply scale-105;
+}
+
+.login-logo__dot {
+  @apply absolute -top-1 -right-1 flex h-3.5 w-3.5;
+}
+
+.login-logo__dot-ping {
+  @apply animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed opacity-75;
+}
+
+.login-logo__dot-core {
+  @apply relative inline-flex rounded-full h-3.5 w-3.5 bg-tertiary;
+}
+
+.login-eyebrow {
+  @apply text-label-md font-label-caps uppercase tracking-wider text-secondary mb-1;
+}
+
+.login-title {
+  @apply text-headline-lg font-headline-lg text-on-surface tracking-tight;
+}
+
+.login-subtitle {
+  @apply text-body-md font-body-md text-on-surface-variant mt-1;
+}
+
+.login-form {
+  @apply flex flex-col gap-space-md;
+}
+
+.login-forgot-link {
+  @apply text-body-sm font-label-lg text-secondary/60 cursor-not-allowed;
+}
+
+.login-remember-row {
+  @apply flex items-center justify-between pt-0.5;
+}
+
+.login-remember-label {
+  @apply inline-flex items-center gap-2 cursor-pointer select-none;
+}
+
+.login-remember-text {
+  @apply text-body-md font-body-md text-on-surface-variant;
+}
+
+.login-xp-chip {
+  @apply inline-flex items-center gap-1.5 text-label-md font-label-lg text-tertiary bg-tertiary-fixed/30 px-3 py-1 rounded-full;
+}
+
+/* ==========================================================================
+   Страница регистрации (Register)
+   ========================================================================== */
+
+.register-page {
+  @apply w-full bg-surface min-h-screen flex items-center justify-center p-gutter;
+}
+
+.register-page__inner {
+  @apply flex flex-col w-full max-w-5xl mx-auto items-center justify-center py-space-xl px-gutter-sm sm:px-gutter relative;
+}
+
+.register-shell {
+  @apply w-full grid grid-cols-1 lg:grid-cols-12 bg-surface-container-lowest rounded-xl shadow-xl overflow-hidden;
+}
+
+/* Left promo panel */
+
+.register-promo {
+  @apply lg:col-span-5 bg-gradient-to-br from-primary via-secondary to-primary-container p-space-xl text-on-primary flex flex-col justify-between relative overflow-hidden;
+}
+
+.register-promo__blob {
+  @apply absolute -bottom-16 -right-16 w-64 h-64 bg-on-primary/10 rounded-full blur-2xl pointer-events-none;
+}
+
+.register-promo__watermark {
+  @apply absolute top-10 right-8 text-on-primary/15 select-none pointer-events-none;
+}
+
+.register-promo__top {
+  @apply relative z-10 flex flex-col gap-space-lg;
+}
+
+.register-promo__brand-row {
+  @apply flex items-center gap-space-sm;
+}
+
+.register-promo__brand-icon {
+  @apply w-12 h-12 rounded-xl bg-on-primary/15 flex items-center justify-center backdrop-blur-md text-on-primary shadow-sm;
+}
+
+.register-promo__brand-name {
+  @apply font-headline-sm text-headline-sm tracking-tight block;
+}
+
+.register-promo__brand-tag {
+  @apply font-label-caps text-label-caps text-on-primary/75 tracking-wider uppercase;
+}
+
+.register-promo__pill {
+  @apply inline-flex items-center gap-space-2xs px-3 py-1 rounded-full bg-on-primary/20 backdrop-blur-sm text-on-primary font-label-md text-label-md mb-space-sm;
+}
+
+.register-promo__title {
+  @apply font-headline-lg text-headline-lg leading-tight font-extrabold text-on-primary;
+}
+
+.register-promo__desc {
+  @apply font-body-md text-body-md text-on-primary/85 mt-space-sm;
+}
+
+.register-promo__trial-card {
+  @apply relative z-10 my-space-lg;
+}
+
+.register-promo__trial-inner {
+  @apply rounded-xl bg-on-primary/10 backdrop-blur-md p-space-md flex flex-col gap-space-sm;
+}
+
+.register-promo__trial-label {
+  @apply font-label-md text-label-md text-on-primary/90 font-medium;
+}
+
+.register-promo__trial-badge {
+  @apply font-label-caps text-label-caps uppercase bg-tertiary-fixed text-on-tertiary-fixed font-bold px-2 py-0.5 rounded-full;
+}
+
+.register-promo__trial-track {
+  @apply w-full bg-on-primary/20 h-2 rounded-full overflow-hidden;
+}
+
+.register-promo__trial-bar {
+  @apply bg-tertiary-fixed h-full w-full rounded-full animate-pulse;
+}
+
+.register-promo__trial-note {
+  @apply font-body-sm text-body-sm text-on-primary/80;
+}
+
+.register-promo__social-proof {
+  @apply relative z-10 pt-space-sm flex items-center gap-space-md;
+}
+
+.register-promo__avatars {
+  @apply flex -space-x-3 overflow-hidden;
+}
+
+.register-promo__avatar {
+  @apply inline-block h-9 w-9 rounded-full ring-2 ring-primary flex items-center justify-center font-label-md text-label-md;
+}
+
+.register-promo__avatar--a {
+  @apply bg-surface-container text-primary;
+}
+
+.register-promo__avatar--b {
+  @apply bg-surface-container-high text-secondary;
+}
+
+.register-promo__avatar--c {
+  @apply bg-tertiary-fixed text-tertiary;
+}
+
+.register-promo__proof-title {
+  @apply font-label-md text-label-md font-bold text-on-primary;
+}
+
+.register-promo__proof-sub {
+  @apply font-label-caps text-label-caps text-on-primary/75;
+}
+
+/* Right form panel */
+
+.register-form-panel {
+  @apply lg:col-span-7 p-space-lg sm:p-space-xl flex flex-col justify-center bg-surface-container-lowest;
+}
+
+.register-form-panel__eyebrow {
+  @apply font-label-caps text-label-caps uppercase tracking-widest text-primary font-bold;
+}
+
+.register-form-panel__title {
+  @apply font-headline-lg text-headline-lg font-bold text-on-surface mt-1;
+}
+
+.register-form-panel__subtitle {
+  @apply font-body-md text-body-md text-on-surface-variant mt-1;
+}
+
+.register-social-grid {
+  @apply grid grid-cols-2 gap-space-sm mb-space-md;
+}
+
+.register-social-btn {
+  @apply flex items-center justify-center gap-space-xs py-2.5 px-space-sm rounded-lg bg-surface-container-low transition-colors duration-150 cursor-pointer text-on-surface;
+}
+
+.register-social-btn:hover {
+  @apply bg-surface-container;
+}
+
+.register-social-btn__label {
+  @apply font-label-md text-label-md font-medium;
+}
+
+.register-divider {
+  @apply relative flex py-space-xs items-center mb-space-md;
+}
+
+.register-divider__line {
+  @apply flex-grow h-px bg-outline-variant/60;
+}
+
+.register-divider__label {
+  @apply flex-shrink mx-4 font-label-caps text-label-caps text-outline uppercase tracking-wider;
+}
+
+.register-form {
+  @apply flex flex-col gap-space-md;
+}
+
+.rf-label {
+  @apply block font-label-md text-label-md font-semibold text-on-surface mb-1.5;
+}
+
+.rf-input-wrap {
+  @apply relative flex items-center;
+}
+
+.rf-input-icon {
+  @apply absolute left-3 text-outline text-[20px] pointer-events-none;
+}
+
+.rf-input {
+  @apply w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline/70 font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 transition-all duration-150;
+}
+
+.rf-input--ok {
+  @apply focus:ring-primary/20;
+}
+
+.rf-input--error {
+  @apply ring-2 ring-error;
+}
+
+.rf-input--with-toggle {
+  @apply pr-10;
+}
+
+.rf-toggle-btn {
+  @apply absolute right-3 text-outline;
+}
+
+.rf-toggle-btn:hover {
+  @apply text-on-surface;
+}
+
+.rf-error-text {
+  @apply mt-1 text-body-sm font-body-sm text-error;
+}
+
+.rf-goal-label {
+  @apply block font-label-md text-label-md font-semibold text-on-surface mb-2;
+}
+
+.rf-goal-grid {
+  @apply grid grid-cols-2 sm:grid-cols-4 gap-2;
+}
+
+.rf-goal-chip {
+  @apply flex flex-col items-center justify-center p-2.5 rounded-lg transition-all duration-150 text-center cursor-pointer bg-surface-container-low text-on-surface-variant;
+}
+
+.rf-goal-chip:hover {
+  @apply bg-surface-container;
+}
+
+.rf-goal-chip--active {
+  @apply bg-primary/10 text-primary;
+}
+
+.rf-goal-chip--active:hover {
+  @apply bg-primary/10;
+}
+
+.rf-goal-chip__icon {
+  @apply text-[22px] mb-1;
+}
+
+.rf-goal-chip__label {
+  @apply font-label-md text-label-md leading-tight;
+}
+
+.rf-two-col {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-space-md;
+}
+
+.rf-strength-card {
+  @apply bg-surface-container-low/70 p-3 rounded-lg flex flex-col gap-1.5;
+}
+
+.rf-strength-row {
+  @apply flex items-center justify-between;
+}
+
+.rf-strength-caption {
+  @apply font-label-md text-label-md text-on-surface-variant flex items-center gap-1;
+}
+
+.rf-strength-value {
+  @apply font-label-md text-label-md font-semibold text-secondary;
+}
+
+.rf-strength-track {
+  @apply w-full bg-surface-container h-1.5 rounded-full flex gap-1 overflow-hidden;
+}
+
+.rf-strength-bar {
+  @apply h-full w-1/4 rounded-full transition-all duration-200 bg-surface-container-highest;
+}
+
+.rf-strength-bar--filled-1 {
+  @apply bg-error;
+}
+.rf-strength-bar--filled-2 {
+  @apply bg-tertiary-container;
+}
+.rf-strength-bar--filled-3,
+.rf-strength-bar--filled-4 {
+  @apply bg-secondary;
+}
+
+.rf-terms-label {
+  @apply flex items-start gap-3 cursor-pointer select-none pt-1;
+}
+
+.rf-terms-checkbox-wrap {
+  @apply relative flex items-center pt-0.5;
+}
+
+.rf-terms-checkbox {
+  @apply w-4 h-4 text-secondary bg-surface-container rounded cursor-pointer accent-secondary;
+}
+
+.rf-terms-text {
+  @apply font-body-sm text-body-sm text-on-surface-variant;
+}
+
+.rf-terms-link {
+  @apply text-secondary underline;
+}
+
+.rf-submit-btn {
+  @apply w-full mt-2 py-3 px-space-lg rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg shadow-md transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer;
+}
+
+.rf-submit-btn:hover:not(:disabled) {
+  @apply bg-secondary-container shadow-lg;
+}
+
+.rf-submit-btn:disabled {
+  @apply opacity-70 cursor-not-allowed;
+}
+
+.rf-submit-btn__icon {
+  @apply text-[20px] transition-transform duration-150;
+}
+
+.rf-submit-btn:hover .rf-submit-btn__icon {
+  @apply translate-x-1;
+}
+
+.rf-switch {
+  @apply text-center pt-2;
+}
+
+.rf-switch__text {
+  @apply font-body-sm text-body-sm text-on-surface-variant;
+}
+
+.rf-switch__link {
+  @apply font-label-md text-label-md text-secondary font-semibold transition-colors;
+}
+
+.rf-switch__link:hover {
+  @apply text-primary;
+}
+
+.rf-footnote {
+  @apply mt-4 text-center text-xs text-on-surface-variant font-body-sm;
+}
+
+/* ==========================================================================
+   Главная страница (Home)
+   ========================================================================== */
+
+.home-page {
+  @apply w-full pt-20 bg-surface min-h-[calc(100vh-140px)];
+}
+
+.home-hero {
+  @apply relative w-full overflow-hidden;
+}
+
+.home-hero__blob {
+  @apply absolute rounded-full blur-3xl pointer-events-none -z-10;
+}
+
+.home-hero__blob--a {
+  @apply -top-32 left-1/4 w-[540px] h-[540px] bg-primary/10;
+}
+
+.home-hero__blob--b {
+  @apply top-48 right-10 w-[420px] h-[420px] bg-tertiary-container/10;
+}
+
+.home-hero__blob--c {
+  @apply bottom-10 left-10 w-[360px] h-[360px] bg-secondary-fixed/30;
+}
+
+.home-hero__inner {
+  @apply max-w-[1280px] mx-auto px-gutter py-space-xl lg:py-space-3xl min-h-[calc(100vh-140px)] flex flex-col justify-between;
+}
+
+.home-hero__grid {
+  @apply grid grid-cols-1 lg:grid-cols-12 gap-space-xl lg:gap-space-2xl items-center pt-space-xs;
+}
+
+.home-hero__copy {
+  @apply lg:col-span-7 flex flex-col items-start;
+}
+
+.home-hero__eyebrow {
+  @apply inline-flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-surface-container-high text-primary font-label-lg text-label-lg shadow-sm;
+}
+
+.home-hero__eyebrow-icon {
+  @apply flex items-center justify-center w-5 h-5 rounded-full bg-primary/10 text-primary;
+}
+
+.home-hero__title {
+  @apply mt-space-md font-display-lg text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight leading-[1.08];
+}
+
+.home-hero__title-highlight {
+  @apply text-primary relative inline-block;
+}
+
+.home-hero__title-underline {
+  @apply absolute left-0 -bottom-2 w-full h-3 text-tertiary-fixed-dim/70;
+}
+
+.home-hero__desc {
+  @apply mt-space-lg font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed;
+}
+
+.home-hero__ctas {
+  @apply mt-space-xl flex flex-wrap items-center gap-space-md w-full sm:w-auto;
+}
+
+.home-cta-primary {
+  @apply flex items-center justify-center gap-space-xs px-7 py-3.5 rounded-xl bg-gradient-to-r from-primary via-primary-container to-secondary text-on-primary font-title-md text-title-md shadow-md transition-all duration-200 w-full sm:w-auto;
+}
+
+.home-cta-primary:hover {
+  @apply shadow-xl -translate-y-0.5;
+}
+
+.home-cta-primary__icon {
+  @apply text-[20px] transition-transform duration-200;
+}
+
+.home-cta-primary:hover .home-cta-primary__icon {
+  @apply translate-x-1;
+}
+
+.home-cta-secondary {
+  @apply flex items-center justify-center gap-space-xs px-6 py-3.5 rounded-xl bg-surface-container-high text-on-surface font-title-md text-title-md transition-colors w-full sm:w-auto;
+}
+
+.home-cta-secondary:hover {
+  @apply bg-surface-container-highest;
+}
+
+.home-hero__badges {
+  @apply mt-space-lg flex flex-wrap items-center gap-space-md text-on-surface-variant font-label-md text-label-md;
+}
+
+.home-hero__badge {
+  @apply flex items-center gap-1.5;
+}
+
+/* Preview widget (right column) */
+
+.home-widget-col {
+  @apply lg:col-span-5 flex flex-col justify-center relative;
+}
+
+.home-widget {
+  @apply relative mx-auto w-full max-w-md bg-surface-container-lowest rounded-2xl p-space-lg shadow-xl;
+}
+
+.home-widget__head {
+  @apply flex items-center justify-between;
+}
+
+.home-widget__head-left {
+  @apply flex items-center gap-space-sm;
+}
+
+.home-widget__icon-box {
+  @apply w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary relative;
+}
+
+.home-widget__icon-badge {
+  @apply absolute -top-1.5 -right-1.5 text-tertiary-container;
+}
+
+.home-widget__title {
+  @apply font-title-md text-title-md text-on-surface;
+}
+
+.home-widget__subtitle {
+  @apply font-label-md text-label-md text-on-surface-variant;
+}
+
+.home-widget__status {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase tracking-wider;
+}
+
+.home-widget__status-dot {
+  @apply w-2 h-2 rounded-full bg-secondary animate-pulse;
+}
+
+.home-widget__progress-card {
+  @apply mt-space-md p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs;
+}
+
+.home-widget__progress-row {
+  @apply flex items-center justify-between;
+}
+
+.home-widget__progress-label {
+  @apply font-label-lg text-label-lg text-on-surface;
+}
+
+.home-widget__progress-value {
+  @apply font-headline-sm text-headline-sm text-primary font-bold;
+}
+
+.home-widget__progress-track {
+  @apply w-full bg-surface-container-highest h-2.5 rounded-full overflow-hidden mt-1;
+}
+
+.home-widget__progress-bar {
+  @apply bg-gradient-to-r from-primary to-secondary h-full rounded-full transition-all duration-500;
+}
+
+.home-widget__progress-foot {
+  @apply flex items-center justify-between text-on-surface-variant font-label-md text-label-md pt-1;
+}
+
+.home-widget__streak-card {
+  @apply mt-space-sm p-space-sm rounded-xl bg-tertiary-fixed/30 flex items-center justify-between;
+}
+
+.home-widget__streak-left {
+  @apply flex items-center gap-space-xs;
+}
+
+.home-widget__streak-icon {
+  @apply w-8 h-8 rounded-lg bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-lg;
+}
+
+.home-widget__streak-title {
+  @apply font-title-md text-[14px] text-on-surface leading-tight font-semibold;
+}
+
+.home-widget__streak-sub {
+  @apply font-label-md text-label-md text-on-surface-variant;
+}
+
+.home-widget__directions-label {
+  @apply font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-2.5;
+}
+
+.home-widget__directions {
+  @apply mt-space-lg;
+}
+
+.home-widget__direction-chips {
+  @apply flex flex-wrap gap-2;
+}
+
+.home-widget__direction-chip {
+  @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container font-label-lg text-label-lg text-on-surface transition-colors;
+}
+
+.home-widget__direction-chip:hover {
+  @apply bg-primary text-on-primary;
+}
+
+.home-widget__footer {
+  @apply mt-space-md pt-space-sm flex items-center justify-between;
+}
+
+.home-widget__avatars-row {
+  @apply flex items-center gap-2;
+}
+
+.home-widget__avatars {
+  @apply flex -space-x-2 overflow-hidden;
+}
+
+.home-widget__avatar-dot {
+  @apply inline-block h-8 w-8 rounded-full bg-surface-container-high ring-2 ring-surface-container-lowest;
+}
+
+.home-widget__online-label {
+  @apply font-label-md text-label-md text-on-surface-variant font-medium;
+}
+
+.home-widget__go-link {
+  @apply p-1.5 rounded-lg text-primary flex items-center justify-center transition-colors;
+}
+
+.home-widget__go-link:hover {
+  @apply bg-surface-container;
+}
+
+.home-widget__floating-badge {
+  @apply hidden xl:flex absolute -right-6 top-8 bg-surface-container-lowest p-3 rounded-2xl shadow-lg items-center gap-2 animate-bounce animate-bounce-slow;
+}
+
+.home-widget__floating-icon {
+  @apply w-8 h-8 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary-container;
+}
+
+.home-widget__floating-caption {
+  @apply font-label-caps text-label-caps text-on-surface-variant;
+}
+
+.home-widget__floating-value {
+  @apply font-label-lg text-label-lg text-on-surface font-bold;
+}
+
+/* Trust metrics bar */
+
+.home-metrics {
+  @apply mt-space-2xl pt-space-md;
+}
+
+.home-metrics__grid {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-space-md;
+}
+
+.home-metric-card {
+  @apply flex items-center gap-space-md p-space-md rounded-2xl bg-surface-container-lowest shadow-sm transition-shadow;
+}
+
+.home-metric-card:hover {
+  @apply shadow-md;
+}
+
+.home-metric-card__icon {
+  @apply w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0;
+}
+
+.home-metric-card__icon--a {
+  @apply bg-primary-fixed/60 text-primary;
+}
+
+.home-metric-card__icon--b {
+  @apply bg-secondary-fixed text-secondary;
+}
+
+.home-metric-card__icon--c {
+  @apply bg-tertiary-fixed text-tertiary-container;
+}
+
+.home-metric-card__value-row {
+  @apply flex items-center gap-1.5;
+}
+
+.home-metric-card__value {
+  @apply font-headline-lg text-headline-lg text-on-surface leading-tight font-extrabold tracking-tight;
+}
+
+.home-metric-card__badge {
+  @apply font-label-caps text-label-caps px-2 py-0.5 rounded bg-tertiary-fixed/60 text-tertiary-container;
+}
+
+.home-metric-card__label {
+  @apply font-body-md text-body-md text-on-surface-variant truncate;
+}
+
+/* ==========================================================================
+   Личный кабинет (Dashboard)
+   ========================================================================== */
+
+.dash-page {
+  @apply w-full pt-20 bg-surface min-h-[calc(100vh-140px)];
+}
+
+.dash-section {
+  @apply max-w-[1280px] w-full mx-auto px-gutter py-space-xl;
+}
+
+/* Hero profile banner */
+
+.dash-hero {
+  @apply relative overflow-hidden rounded-xl bg-surface-container shadow-sm p-space-lg md:p-space-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg;
+}
+
+.dash-hero__blob-a {
+  @apply absolute -right-12 -top-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none;
+}
+
+.dash-hero__blob-b {
+  @apply absolute right-40 -bottom-10 w-48 h-48 bg-tertiary-fixed/40 rounded-full blur-2xl pointer-events-none;
+}
+
+.dash-hero__left {
+  @apply flex flex-col sm:flex-row items-start sm:items-center gap-space-md z-10 w-full md:w-auto;
+}
+
+.dash-hero__avatar-wrap {
+  @apply relative;
+}
+
+.dash-hero__avatar {
+  @apply w-20 h-20 md:w-24 md:h-24 rounded-full shadow-sm ring-4 ring-surface-container-lowest bg-gradient-to-br from-primary to-secondary text-on-primary flex items-center justify-center font-headline-md text-headline-md;
+}
+
+.dash-hero__avatar-level {
+  @apply absolute bottom-0 right-0 w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-label-md font-label-md shadow-sm;
+}
+
+.dash-hero__identity {
+  @apply flex flex-col gap-space-2xs min-w-0;
+}
+
+.dash-hero__name-row {
+  @apply flex flex-wrap items-center gap-space-xs;
+}
+
+.dash-hero__name {
+  @apply font-headline-lg text-headline-lg text-on-surface tracking-tight;
+}
+
+.dash-hero__email-chip {
+  @apply px-space-xs py-space-2xs rounded-full bg-primary-fixed text-on-primary-fixed text-label-md font-label-md inline-flex items-center gap-1;
+}
+
+.dash-hero__level-line {
+  @apply font-title-md text-title-md text-on-surface-variant flex items-center gap-space-xs;
+}
+
+.dash-hero__xp-block {
+  @apply flex flex-col gap-1 w-full max-w-xs mt-space-2xs;
+}
+
+.dash-hero__xp-row {
+  @apply flex items-center justify-between font-label-md text-label-md text-on-surface-variant;
+}
+
+.dash-hero__xp-value {
+  @apply font-headline-sm text-[13px] text-primary;
+}
+
+.dash-hero__xp-track {
+  @apply w-full h-2.5 rounded-full bg-surface-container-highest overflow-hidden;
+}
+
+.dash-hero__xp-bar {
+  @apply h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-700;
+}
+
+.dash-hero__actions {
+  @apply flex items-center gap-space-xs self-stretch sm:self-auto justify-end z-10;
+}
+
+.dash-logout-btn {
+  @apply flex items-center justify-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-lowest text-error shadow-sm transition-all text-label-lg font-label-lg;
+}
+
+.dash-logout-btn:hover {
+  @apply bg-error-container text-on-error-container;
+}
+
+/* Main grid */
+
+.dash-grid {
+  @apply mt-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start;
+}
+
+.dash-grid__main {
+  @apply lg:col-span-8 flex flex-col gap-space-xl;
+}
+
+.dash-kpi-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-space-md;
+}
+
+.dash-kpi-card {
+  @apply p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-shadow;
+}
+
+.dash-kpi-card:hover {
+  @apply shadow-md;
+}
+
+.dash-kpi-card--plain {
+  @apply bg-surface-container-lowest;
+}
+
+.dash-kpi-card--accent {
+  @apply bg-primary-container text-on-primary-container;
+}
+
+.dash-kpi-card__head {
+  @apply flex items-center justify-between mb-space-xs;
+}
+
+.dash-kpi-card__label {
+  @apply text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider;
+}
+
+.dash-kpi-card__label--on-accent {
+  @apply text-on-primary-container/80;
+}
+
+.dash-kpi-card__icon {
+  @apply w-8 h-8 rounded-lg flex items-center justify-center;
+}
+
+.dash-kpi-card__icon--primary {
+  @apply bg-primary-fixed text-primary;
+}
+
+.dash-kpi-card__icon--tertiary {
+  @apply bg-tertiary-fixed text-tertiary;
+}
+
+.dash-kpi-card__icon--secondary {
+  @apply bg-surface-container-high text-secondary;
+}
+
+.dash-kpi-card__value {
+  @apply font-headline-sm text-headline-sm text-on-surface block leading-snug;
+}
+
+.dash-kpi-card__value--on-accent {
+  @apply block mb-1;
+}
+
+.dash-kpi-card__hint {
+  @apply font-body-sm text-body-sm text-on-surface-variant;
+}
+
+.dash-kpi-card__hint--on-accent {
+  @apply text-on-primary-container/85;
+}
+
+.dash-kpi-card__big-row {
+  @apply flex items-baseline gap-space-2xs;
+}
+
+.dash-kpi-card__big-number {
+  @apply font-display-lg text-[36px] leading-tight text-on-surface;
+}
+
+.dash-kpi-card__big-suffix {
+  @apply font-title-md text-title-md;
+}
+
+.dash-kpi-card__streak-dots {
+  @apply mt-space-sm flex items-center gap-1;
+}
+
+.dash-kpi-card__streak-dot {
+  @apply h-2 flex-1 rounded-full bg-surface-container;
+}
+
+/* Active courses block */
+
+.dash-courses-head {
+  @apply flex items-center justify-between;
+}
+
+.dash-courses-head__left {
+  @apply flex items-center gap-space-xs;
+}
+
+.dash-courses-head__bar {
+  @apply w-2.5 h-6 rounded-full bg-primary inline-block;
+}
+
+.dash-courses-head__title {
+  @apply font-headline-md text-headline-md text-on-surface;
+}
+
+.dash-courses-head__link {
+  @apply text-label-lg font-label-lg text-primary flex items-center gap-1 transition-colors;
+}
+
+.dash-courses-head__link:hover {
+  @apply text-secondary;
+}
+
+.dash-empty-courses {
+  @apply bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col items-center text-center gap-space-sm;
+}
+
+.dash-empty-courses__icon {
+  @apply w-14 h-14 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant;
+}
+
+.dash-empty-courses__title {
+  @apply font-headline-sm text-headline-sm text-on-surface;
+}
+
+.dash-empty-courses__desc {
+  @apply font-body-sm text-body-sm text-on-surface-variant max-w-sm;
+}
+
+.dash-empty-courses__cta {
+  @apply mt-space-xs px-space-md py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg transition-all flex items-center gap-1.5;
+}
+
+.dash-empty-courses__cta:hover {
+  @apply bg-secondary;
+}
+
+/* Right column */
+
+.dash-grid__side {
+  @apply lg:col-span-4 flex flex-col gap-space-xl;
+}
+
+.dash-achievements-card {
+  @apply bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md;
+}
+
+.dash-achievements-card__head {
+  @apply flex items-center justify-between;
+}
+
+.dash-achievements-card__head-left {
+  @apply flex items-center gap-space-xs;
+}
+
+.dash-achievements-card__title {
+  @apply font-headline-sm text-headline-sm text-on-surface;
+}
+
+.dash-achievements-card__count {
+  @apply text-label-md font-label-md text-tertiary;
+}
+
+.dash-badges-grid {
+  @apply grid grid-cols-3 gap-space-xs text-center;
+}
+
+.dash-badge {
+  @apply flex flex-col items-center gap-1.5 p-space-xs rounded-lg bg-surface-container-low opacity-50;
+}
+
+.dash-badge__icon {
+  @apply w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant shadow-sm;
+}
+
+.dash-badge__label {
+  @apply font-label-md text-label-md text-on-surface leading-tight;
+}
+
+.dash-achievements-card__note {
+  @apply font-body-sm text-body-sm text-on-surface-variant text-center bg-surface-container-low py-1.5 px-space-xs rounded-lg;
+}
+
+.dash-quicknav {
+  @apply bg-surface-container-low p-space-lg rounded-xl flex flex-col gap-space-xs;
+}
+
+.dash-quicknav__label {
+  @apply font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant mb-space-2xs;
+}
+
+.dash-quicknav__link {
+  @apply flex items-center justify-between p-space-xs rounded-lg text-on-surface transition-colors font-title-md text-title-md;
+}
+
+.dash-quicknav__link:hover {
+  @apply bg-surface-container-lowest;
+}
+
+.dash-quicknav__link-left {
+  @apply flex items-center gap-space-xs;
+}
+
+.dash-quicknav__logout {
+  @apply w-full flex items-center justify-between p-space-xs rounded-lg text-error transition-colors font-title-md text-title-md;
+}
+
+.dash-quicknav__logout:hover {
+  @apply bg-error-container;
+}
+
+.dash-quicknav__logout-wrap {
+  @apply pt-space-xs mt-space-2xs;
+}
+
+/* ==========================================================================
+   Каталог курсов (Courses)
+   ========================================================================== */
+
+.courses-page {
+  @apply w-full pt-20 bg-surface min-h-[calc(100vh-140px)];
+}
+
+.courses-hero {
+  @apply w-full relative overflow-hidden;
+}
+
+.courses-hero__blob {
+  @apply absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-gradient-to-b from-primary-fixed-dim/40 via-surface-container-high/30 to-transparent blur-3xl pointer-events-none rounded-full;
+}
+
+.courses-hero__inner {
+  @apply relative max-w-[1280px] w-full mx-auto px-gutter pt-space-xl pb-space-lg;
+}
+
+.courses-breadcrumbs {
+  @apply flex items-center gap-space-xs text-on-surface-variant mb-space-sm;
+}
+
+.courses-breadcrumbs__link {
+  @apply font-label-md text-label-md transition-colors flex items-center gap-1;
+}
+
+.courses-breadcrumbs__link:hover {
+  @apply text-primary;
+}
+
+.courses-breadcrumbs__current {
+  @apply font-label-md text-label-md text-primary font-semibold;
+}
+
+.courses-hero__row {
+  @apply flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg;
+}
+
+.courses-hero__copy {
+  @apply max-w-3xl;
+}
+
+.courses-hero__eyebrow {
+  @apply inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-high text-primary mb-space-xs;
+}
+
+.courses-hero__title {
+  @apply font-display-lg text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight;
+}
+
+.courses-hero__desc {
+  @apply font-body-lg text-body-lg text-on-surface-variant mt-space-xs max-w-2xl leading-relaxed;
+}
+
+.courses-search-wrap {
+  @apply w-full lg:w-[420px];
+}
+
+.courses-search-form {
+  @apply relative flex items-center;
+}
+
+.courses-search-inner {
+  @apply relative w-full;
+}
+
+.courses-search-icon {
+  @apply absolute left-space-md top-1/2 -translate-y-1/2 text-outline pointer-events-none;
+}
+
+.courses-search-input {
+  @apply w-full h-12 pl-12 pr-28 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all;
+}
+
+.courses-search-btn {
+  @apply absolute right-1.5 top-1/2 -translate-y-1/2 h-9 px-space-md bg-primary text-on-primary font-label-lg text-label-lg rounded-lg transition-all flex items-center gap-1 shadow-sm active:scale-95;
+}
+
+.courses-search-btn:hover {
+  @apply bg-secondary;
+}
+
+.courses-category-row {
+  @apply mt-space-xl flex items-center gap-space-xs overflow-x-auto pb-space-xs;
+}
+
+.courses-category-chip {
+  @apply flex items-center gap-2 px-space-md py-2.5 rounded-full font-label-lg text-label-lg transition-all whitespace-nowrap bg-surface-container-low text-on-surface-variant;
+}
+
+.courses-category-chip:hover {
+  @apply bg-surface-container text-on-surface;
+}
+
+.courses-category-chip--active {
+  @apply bg-primary text-on-primary shadow-sm;
+}
+
+.courses-category-chip--active:hover {
+  @apply bg-primary text-on-primary;
+}
+
+.courses-main {
+  @apply max-w-[1280px] w-full mx-auto px-gutter pb-space-3xl;
+}
+
+.courses-filter-bar {
+  @apply w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm mb-space-xl flex flex-col md:flex-row md:items-center justify-between gap-space-md;
+}
+
+.courses-filter-bar__levels {
+  @apply flex items-center gap-space-xs flex-wrap;
+}
+
+.courses-filter-bar__levels-label {
+  @apply font-label-md text-label-md text-on-surface-variant mr-space-xs;
+}
+
+.courses-level-group {
+  @apply inline-flex p-1 bg-surface-container-low rounded-xl;
+}
+
+.courses-level-btn {
+  @apply px-space-md py-1.5 rounded-lg font-label-md text-label-md transition-colors text-on-surface-variant;
+}
+
+.courses-level-btn:hover {
+  @apply text-on-surface;
+}
+
+.courses-level-btn--active {
+  @apply bg-surface-container-lowest text-primary shadow-sm font-semibold;
+}
+
+.courses-filter-bar__right {
+  @apply flex items-center justify-between md:justify-end gap-space-lg;
+}
+
+.courses-count-label {
+  @apply font-label-md text-label-md text-on-surface-variant;
+}
+
+.courses-sort-wrap {
+  @apply relative inline-flex items-center;
+}
+
+.courses-sort-box {
+  @apply flex items-center gap-2 bg-surface-container-low px-space-md py-2 rounded-xl text-on-surface cursor-pointer transition-colors;
+}
+
+.courses-sort-box:hover {
+  @apply bg-surface-container;
+}
+
+.courses-sort-select {
+  @apply bg-transparent font-label-lg text-label-lg text-on-surface focus:outline-none cursor-pointer pr-2;
+}
+
+.courses-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg;
+}
+
+.courses-empty {
+  @apply col-span-full text-center py-space-xl text-on-surface-variant font-body-md text-body-md;
+}
+
+/* Course card */
+
+.course-card {
+  @apply flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm transition-all duration-200;
+}
+
+.course-card:hover {
+  @apply shadow-xl -translate-y-1;
+}
+
+.course-card__media {
+  @apply relative h-48 w-full overflow-hidden bg-surface-container;
+}
+
+.course-card__img {
+  @apply w-full h-full object-cover transition-transform duration-500;
+}
+
+.course-card:hover .course-card__img {
+  @apply scale-105;
+}
+
+.course-card__scrim {
+  @apply absolute inset-0 bg-gradient-to-t from-on-surface/80 via-on-surface/20 to-transparent;
+}
+
+.course-card__badge-row {
+  @apply absolute top-space-md left-space-md flex items-center gap-2;
+}
+
+.course-card__badge {
+  @apply px-space-sm py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-md text-label-md shadow-sm;
+}
+
+.course-card__media-foot {
+  @apply absolute bottom-space-md left-space-md right-space-md flex items-center justify-between text-surface-container-lowest;
+}
+
+.course-card__duration {
+  @apply font-label-md text-label-md flex items-center gap-1.5;
+}
+
+.course-card__level-tag {
+  @apply font-label-md text-label-md px-2 py-0.5 rounded bg-surface-container-lowest/20 backdrop-blur-sm;
+}
+
+.course-card__body {
+  @apply flex-1 p-space-lg flex flex-col justify-between;
+}
+
+.course-card__rating-row {
+  @apply flex items-center justify-between gap-2 mb-space-2xs;
+}
+
+.course-card__rating {
+  @apply flex items-center gap-1 text-tertiary;
+}
+
+.course-card__rating-value {
+  @apply font-title-md text-title-md font-bold text-on-surface;
+}
+
+.course-card__rating-count {
+  @apply font-body-sm text-body-sm text-on-surface-variant;
+}
+
+.course-card__title {
+  @apply font-headline-sm text-headline-sm text-on-surface transition-colors line-clamp-2;
+}
+
+.course-card:hover .course-card__title {
+  @apply text-primary;
+}
+
+.course-card__desc {
+  @apply font-body-sm text-body-sm text-on-surface-variant mt-space-xs line-clamp-2;
+}
+
+.course-card__pill {
+  @apply mt-space-md p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between;
+}
+
+.course-card__pill-left {
+  @apply flex items-center gap-2;
+}
+
+.course-card__pill-icon {
+  @apply w-7 h-7 rounded-lg bg-tertiary-fixed text-tertiary flex items-center justify-center;
+}
+
+.course-card__pill-label {
+  @apply font-label-caps text-label-caps uppercase text-on-surface-variant;
+}
+
+.course-card__pill-value {
+  @apply font-label-md text-label-md font-semibold text-on-surface;
+}
+
+.course-card__xp {
+  @apply font-label-md text-label-md font-bold bg-tertiary-fixed/60 px-2 py-1 rounded-md;
+}
+
+.course-card__xp--primary {
+  @apply text-primary;
+}
+
+.course-card__xp--tertiary {
+  @apply text-tertiary-container;
+}
+
+.course-card__footer {
+  @apply mt-space-lg pt-space-md flex items-center justify-between;
+}
+
+.course-card__price-label {
+  @apply font-label-caps text-label-caps uppercase text-outline;
+}
+
+.course-card__price-row {
+  @apply flex items-baseline gap-1;
+}
+
+.course-card__price {
+  @apply font-headline-sm text-headline-sm text-on-surface font-bold;
+}
+
+.course-card__price-period {
+  @apply font-body-sm text-body-sm text-on-surface-variant;
+}
+
+.course-card__price-note {
+  @apply font-label-md text-label-md text-primary font-medium;
+}
+
+.course-card__cta {
+  @apply px-space-md py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg transition-all active:scale-95 shadow-sm flex items-center gap-1.5;
+}
+
+.course-card__cta:hover {
+  @apply bg-secondary;
+}
+
+/* Promo banner */
+
+.courses-promo {
+  @apply mt-space-3xl relative rounded-3xl overflow-hidden bg-gradient-to-r from-primary via-secondary to-primary-container p-space-xl md:p-space-2xl text-on-primary shadow-lg;
+}
+
+.courses-promo__blob {
+  @apply absolute -right-16 -top-16 w-80 h-80 bg-white/10 rounded-full blur-2xl pointer-events-none;
+}
+
+.courses-promo__watermark {
+  @apply absolute right-10 bottom-0 opacity-10 pointer-events-none hidden lg:block;
+}
+
+.courses-promo__content {
+  @apply relative z-10 max-w-2xl flex flex-col items-start gap-space-md;
+}
+
+.courses-promo__eyebrow {
+  @apply inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-white/15 text-white backdrop-blur-md;
+}
+
+.courses-promo__title {
+  @apply font-headline-xl text-headline-xl text-on-primary font-bold leading-tight;
+}
+
+.courses-promo__desc {
+  @apply font-body-lg text-body-lg text-white/90 leading-relaxed;
+}
+
+.courses-promo__actions {
+  @apply flex flex-wrap items-center gap-space-md pt-space-xs;
+}
+
+.courses-promo__btn {
+  @apply px-space-xl py-3.5 rounded-xl bg-surface-container-lowest text-primary font-label-lg text-label-lg font-bold transition-all shadow-md active:scale-95 flex items-center gap-2;
+}
+
+.courses-promo__btn:hover {
+  @apply bg-surface-container-high;
+}
+
+.courses-promo__hint {
+  @apply font-label-md text-label-md text-white/80 flex items-center gap-1;
+}
+
+/* FAQ */
+
+.courses-faq {
+  @apply mt-space-3xl;
+}
+
+.courses-faq__head {
+  @apply text-center max-w-xl mx-auto mb-space-xl;
+}
+
+.courses-faq__eyebrow {
+  @apply font-label-caps text-label-caps text-primary uppercase tracking-wider;
+}
+
+.courses-faq__title {
+  @apply font-headline-lg text-headline-lg text-on-surface mt-1;
+}
+
+.courses-faq__grid {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-space-lg;
+}
+
+.courses-faq-card {
+  @apply p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between;
+}
+
+.courses-faq-card__icon {
+  @apply w-12 h-12 rounded-xl flex items-center justify-center mb-space-md;
+}
+
+.courses-faq-card__icon--primary {
+  @apply bg-surface-container-high text-primary;
+}
+
+.courses-faq-card__icon--tertiary {
+  @apply bg-tertiary-fixed text-tertiary;
+}
+
+.courses-faq-card__question {
+  @apply font-headline-sm text-headline-sm text-on-surface mb-space-xs;
+}
+
+.courses-faq-card__answer {
+  @apply font-body-md text-body-md text-on-surface-variant leading-relaxed;
+}
+
+.courses-faq-card__foot {
+  @apply mt-space-md pt-space-md flex items-center gap-2 font-label-md text-label-md;
+}
+
+.courses-faq-card__foot--primary {
+  @apply text-primary;
+}
+
+.courses-faq-card__foot--tertiary {
+  @apply text-tertiary;
+}
+
+/* ==========================================================================
+   Мелкие переиспользуемые утилиты (размеры иконок, layout-обёртки),
+   чтобы в JSX не оставалось ни одного «сырого» класса Tailwind
+   ========================================================================== */
+
+/* Размеры иконок Material Symbols */
+.mi-14 { @apply text-[14px]; }
+.mi-16 { @apply text-[16px]; }
+.mi-18 { @apply text-[18px]; }
+.mi-20 { @apply text-[20px]; }
+.mi-22 { @apply text-[22px]; }
+.mi-24 { @apply text-[24px]; }
+.mi-28 { @apply text-[28px]; }
+.mi-30 { @apply text-[30px]; }
+.mi-240 { @apply text-[240px]; }
+
+/* Цвета иконок */
+.icon-muted { @apply text-on-surface-variant; }
+.icon-outline { @apply text-outline; }
+.icon-primary { @apply text-primary; }
+.icon-secondary { @apply text-secondary; }
+.icon-tertiary { @apply text-tertiary; }
+.icon-tertiary-fixed { @apply text-tertiary-fixed; }
+.icon-tertiary-container { @apply text-tertiary-container; }
+
+/* Размеры инлайновых SVG-иконок (соцкнопки, спиннер и т.д.) */
+.icon-svg-16 { @apply w-4 h-4 fill-current; }
+.icon-svg-20 { @apply w-5 h-5 flex-shrink-0; }
+.icon-svg-28 { @apply w-7 h-7; }
+
+/* Спиннер загрузки в кнопке отправки формы */
+.spinner-icon { @apply animate-spin -ml-1 h-5 w-5 text-on-primary; }
+
+/* Общие layout-обёртки flex/grid */
+.stack { @apply flex flex-col; }
+.stack-md { @apply flex flex-col gap-space-md; }
+.stack-full { @apply flex flex-col w-full; }
+.stack-min-w0 { @apply flex flex-col min-w-0; }
+.stack-pr1 { @apply flex flex-col pr-1; }
+.row-between { @apply flex items-center justify-between; }
+
+/* Текстовые утилиты */
+.eyebrow-label { @apply font-label-caps text-label-caps uppercase tracking-wider; }
+.text-emphasis { @apply font-semibold; }
+.show-sm-inline { @apply hidden sm:inline; }
+
+/* Точечные семантические классы для отдельных мест разметки */
+.home-widget__progress-note { @apply font-semibold text-tertiary; }
+.home-hero__desc-emphasis { @apply font-title-md text-on-surface; }
+.courses-count-highlight { @apply text-on-surface font-semibold; }
+.dash-hero__level-tag { @apply text-tertiary font-title-md; }
+.login-card-col { @apply w-full max-w-lg flex flex-col items-center; }
+.rf-error-text--tight { @apply -mt-2; }
+.dash-page--center { @apply flex items-center justify-center px-gutter; }

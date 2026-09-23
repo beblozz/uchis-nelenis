@@ -29,7 +29,7 @@ const COURSES = [
     pillLabel: 'Бейдж курса',
     pillValue: '«Код без лени»',
     xp: '+1 200 XP',
-    xpColor: 'text-tertiary-container',
+    xpVariant: 'course-card__xp--tertiary',
     price: '3 490 ₽',
     priceNote: '7 дней бесплатно',
   },
@@ -49,7 +49,7 @@ const COURSES = [
     pillLabel: 'Результат курса',
     pillValue: 'Портфолио из 4 проектов',
     xp: '+1 500 XP',
-    xpColor: 'text-primary',
+    xpVariant: 'course-card__xp--primary',
     price: '3 990 ₽',
     priceNote: 'Тестовый доступ 0 ₽',
   },
@@ -69,7 +69,7 @@ const COURSES = [
     pillLabel: 'Формат',
     pillValue: 'Спикинг-клубы 2 раза в нед.',
     xp: '+950 XP',
-    xpColor: 'text-tertiary-container',
+    xpVariant: 'course-card__xp--tertiary',
     price: '2 990 ₽',
     priceNote: 'Пробный урок 0 ₽',
   },
@@ -89,7 +89,7 @@ const COURSES = [
     pillLabel: 'Обратная связь',
     pillValue: 'Разборы арт-директора',
     xp: '+1 100 XP',
-    xpColor: 'text-primary',
+    xpVariant: 'course-card__xp--primary',
     price: '3 200 ₽',
     priceNote: 'Рассрочка 0%',
   },
@@ -109,7 +109,7 @@ const COURSES = [
     pillLabel: 'Куратор',
     pillValue: 'Персональный наставник',
     xp: 'Цель 85+ баллов',
-    xpColor: 'text-tertiary-container',
+    xpVariant: 'course-card__xp--tertiary',
     price: '2 790 ₽',
     priceNote: 'Гарантия результата',
   },
@@ -129,7 +129,7 @@ const COURSES = [
     pillLabel: 'Методология',
     pillValue: 'Анти-прокрастинация',
     xp: '+600 XP',
-    xpColor: 'text-tertiary-container',
+    xpVariant: 'course-card__xp--tertiary',
     price: '990 ₽',
     priceNote: 'Входит в тариф Pro',
   },
@@ -138,35 +138,32 @@ const COURSES = [
 const FAQ = [
   {
     icon: 'timer',
-    iconBg: 'bg-surface-container-high',
-    iconColor: 'text-primary',
+    iconVariant: 'courses-faq-card__icon--primary',
     question: 'Как проходят занятия?',
     answer:
       'Все курсы разбиты на микро-уроки по 15 минут в день. Вы смотрите наглядные видео, проходите интерактивные тренажеры и закрепляете материал на реальных практических заданиях.',
     footIcon: 'check_circle',
-    footColor: 'text-primary',
+    footVariant: 'courses-faq-card__foot--primary',
     footText: 'Учитесь в комфортном ритме',
   },
   {
     icon: 'workspace_premium',
-    iconBg: 'bg-tertiary-fixed',
-    iconColor: 'text-tertiary',
+    iconVariant: 'courses-faq-card__icon--tertiary',
     question: 'Выдаётся ли сертификат?',
     answer:
       'Да, после успешного прохождения всех модулей и финального проекта вы получаете именной цифровой сертификат с уникальным ID для портфолио и резюме на HeadHunter или LinkedIn.',
     footIcon: 'verified_user',
-    footColor: 'text-tertiary',
+    footVariant: 'courses-faq-card__foot--tertiary',
     footText: 'Официальное подтверждение',
   },
   {
     icon: 'replay',
-    iconBg: 'bg-surface-container-high',
-    iconColor: 'text-primary',
+    iconVariant: 'courses-faq-card__icon--primary',
     question: 'Можно ли вернуть деньги?',
     answer:
       'Мы уверены в качестве наших программ. Если курс вам не подойдет, вы можете запросить полный возврат средств в течение первых 14 дней с момента оплаты — без лишних вопросов и анкет.',
     footIcon: 'shield',
-    footColor: 'text-primary',
+    footVariant: 'courses-faq-card__foot--primary',
     footText: '14 дней 100% гарантии',
   },
 ];
@@ -198,53 +195,46 @@ export default function Courses() {
   }, [activeCategory, activeLevel, sort, query]);
 
   return (
-    <main className="w-full pt-20 bg-surface min-h-[calc(100vh-140px)]">
-      <div className="flex flex-col w-full">
-        <div className="w-full relative overflow-hidden">
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-gradient-to-b from-primary-fixed-dim/40 via-surface-container-high/30 to-transparent blur-3xl pointer-events-none rounded-full" />
+    <main className="courses-page">
+      <div className="stack-full">
+        <div className="courses-hero">
+          <div className="courses-hero__blob" />
 
-          <section className="relative max-w-[1280px] w-full mx-auto px-gutter pt-space-xl pb-space-lg">
-            <div className="flex items-center gap-space-xs text-on-surface-variant mb-space-sm">
-              <Link className="font-label-md text-label-md hover:text-primary transition-colors flex items-center gap-1" to="/">
-                <span className="material-symbols-outlined text-[16px]">home</span>
+          <section className="courses-hero__inner">
+            <div className="courses-breadcrumbs">
+              <Link className="courses-breadcrumbs__link" to="/">
+                <span className="material-symbols-outlined mi-16">home</span>
                 Главная
               </Link>
-              <span className="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
-              <span className="font-label-md text-label-md text-primary font-semibold">Каталог курсов</span>
+              <span className="material-symbols-outlined mi-14 icon-outline">chevron_right</span>
+              <span className="courses-breadcrumbs__current">Каталог курсов</span>
             </div>
 
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
-              <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-high text-primary mb-space-xs">
-                  <span className="material-symbols-outlined text-[18px]">verified</span>
-                  <span className="font-label-caps text-label-caps uppercase tracking-wider">Европейский стандарт EdTech</span>
+            <div className="courses-hero__row">
+              <div className="courses-hero__copy">
+                <div className="courses-hero__eyebrow">
+                  <span className="material-symbols-outlined mi-18">verified</span>
+                  <span className="eyebrow-label">Европейский стандарт EdTech</span>
                 </div>
-                <h1 className="font-display-lg text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight">
-                  Каталог курсов
-                </h1>
-                <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-xs max-w-2xl leading-relaxed">
+                <h1 className="courses-hero__title">Каталог курсов</h1>
+                <p className="courses-hero__desc">
                   Осваивайте востребованные навыки в IT, языках и школьной программе через геймификацию и микро-уроки
                   без выгорания.
                 </p>
               </div>
 
-              <div className="w-full lg:w-[420px]">
-                <form className="relative flex items-center" onSubmit={(e) => e.preventDefault()}>
-                  <div className="relative w-full">
-                    <span className="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline pointer-events-none">
-                      search
-                    </span>
+              <div className="courses-search-wrap">
+                <form className="courses-search-form" onSubmit={(e) => e.preventDefault()}>
+                  <div className="courses-search-inner">
+                    <span className="material-symbols-outlined courses-search-icon">search</span>
                     <input
-                      className="w-full h-12 pl-12 pr-28 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:bg-surface transition-all"
+                      className="courses-search-input"
                       placeholder="Чему хотите научиться?"
                       type="text"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
                     />
-                    <button
-                      className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 px-space-md bg-primary text-on-primary font-label-lg text-label-lg rounded-lg hover:bg-secondary transition-all flex items-center gap-1 shadow-sm active:scale-95"
-                      type="submit"
-                    >
+                    <button className="courses-search-btn" type="submit">
                       <span>Найти</span>
                     </button>
                   </div>
@@ -252,19 +242,15 @@ export default function Courses() {
               </div>
             </div>
 
-            <div className="mt-space-xl flex items-center gap-space-xs overflow-x-auto pb-space-xs">
+            <div className="courses-category-row">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`flex items-center gap-2 px-space-md py-2.5 rounded-full font-label-lg text-label-lg transition-all whitespace-nowrap ${
-                    activeCategory === cat.id
-                      ? 'bg-primary text-on-primary shadow-sm'
-                      : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                  }`}
+                  className={`courses-category-chip ${activeCategory === cat.id ? 'courses-category-chip--active' : ''}`}
                 >
-                  <span className="material-symbols-outlined text-[18px]">{cat.icon}</span>
+                  <span className="material-symbols-outlined mi-18">{cat.icon}</span>
                   {cat.label}
                 </button>
               ))}
@@ -272,21 +258,17 @@ export default function Courses() {
           </section>
         </div>
 
-        <main className="max-w-[1280px] w-full mx-auto px-gutter pb-space-3xl">
-          <div className="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-sm mb-space-xl flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-            <div className="flex items-center gap-space-xs flex-wrap">
-              <span className="font-label-md text-label-md text-on-surface-variant mr-space-xs">Уровень:</span>
-              <div className="inline-flex p-1 bg-surface-container-low rounded-xl">
+        <main className="courses-main">
+          <div className="courses-filter-bar">
+            <div className="courses-filter-bar__levels">
+              <span className="courses-filter-bar__levels-label">Уровень:</span>
+              <div className="courses-level-group">
                 {LEVELS.map((level) => (
                   <button
                     key={level}
                     type="button"
                     onClick={() => setActiveLevel(level)}
-                    className={`px-space-md py-1.5 rounded-lg font-label-md text-label-md transition-colors ${
-                      activeLevel === level
-                        ? 'bg-surface-container-lowest text-primary shadow-xs font-semibold'
-                        : 'text-on-surface-variant hover:text-on-surface'
-                    }`}
+                    className={`courses-level-btn ${activeLevel === level ? 'courses-level-btn--active' : ''}`}
                   >
                     {level}
                   </button>
@@ -294,18 +276,18 @@ export default function Courses() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between md:justify-end gap-space-lg">
-              <span className="font-label-md text-label-md text-on-surface-variant">
-                Найдено <strong className="text-on-surface font-semibold">{filteredCourses.length} курса</strong>
+            <div className="courses-filter-bar__right">
+              <span className="courses-count-label">
+                Найдено <strong className="courses-count-highlight">{filteredCourses.length} курса</strong>
               </span>
-              <div className="relative inline-flex items-center">
+              <div className="courses-sort-wrap">
                 <label className="sr-only" htmlFor="sort-select">
                   Сортировка
                 </label>
-                <div className="flex items-center gap-2 bg-surface-container-low px-space-md py-2 rounded-xl text-on-surface cursor-pointer hover:bg-surface-container transition-colors">
-                  <span className="material-symbols-outlined text-[18px] text-outline">swap_vert</span>
+                <div className="courses-sort-box">
+                  <span className="material-symbols-outlined mi-18 icon-outline">swap_vert</span>
                   <select
-                    className="bg-transparent font-label-lg text-label-lg text-on-surface focus:outline-none cursor-pointer pr-2"
+                    className="courses-sort-select"
                     id="sort-select"
                     value={sort}
                     onChange={(e) => setSort(e.target.value)}
@@ -319,85 +301,61 @@ export default function Courses() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+          <div className="courses-grid">
             {filteredCourses.map((course) => (
-              <article
-                key={course.id}
-                className="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 group"
-              >
-                <div className="relative h-48 w-full overflow-hidden bg-surface-container">
-                  <img
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    src={course.image}
-                    alt={course.title}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-on-surface/20 to-transparent" />
-                  <div className="absolute top-space-md left-space-md flex items-center gap-2">
-                    <span className="px-space-sm py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-md text-label-md shadow-xs">
-                      {course.badge}
-                    </span>
+              <article key={course.id} className="course-card group">
+                <div className="course-card__media">
+                  <img className="course-card__img" src={course.image} alt={course.title} />
+                  <div className="course-card__scrim" />
+                  <div className="course-card__badge-row">
+                    <span className="course-card__badge">{course.badge}</span>
                   </div>
-                  <div className="absolute bottom-space-md left-space-md right-space-md flex items-center justify-between text-surface-container-lowest">
-                    <span className="font-label-md text-label-md flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[16px] text-tertiary-fixed">schedule</span>
+                  <div className="course-card__media-foot">
+                    <span className="course-card__duration">
+                      <span className="material-symbols-outlined mi-16 icon-tertiary-fixed">schedule</span>
                       {course.duration}
                     </span>
-                    <span className="font-label-md text-label-md px-2 py-0.5 rounded bg-surface-container-lowest/20 backdrop-blur-sm">
-                      {course.level}
-                    </span>
+                    <span className="course-card__level-tag">{course.level}</span>
                   </div>
                 </div>
 
-                <div className="flex-1 p-space-lg flex flex-col justify-between">
+                <div className="course-card__body">
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-space-2xs">
-                      <div className="flex items-center gap-1 text-tertiary">
-                        <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                          star
-                        </span>
-                        <span className="font-title-md text-title-md font-bold text-on-surface">{course.rating}</span>
-                        <span className="font-body-sm text-body-sm text-on-surface-variant">({course.reviews} отзывов)</span>
+                    <div className="course-card__rating-row">
+                      <div className="course-card__rating">
+                        <span className="material-symbols-outlined icon-fill mi-18">star</span>
+                        <span className="course-card__rating-value">{course.rating}</span>
+                        <span className="course-card__rating-count">({course.reviews} отзывов)</span>
                       </div>
                     </div>
-                    <h3 className="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-2">
-                      {course.title}
-                    </h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant mt-space-xs line-clamp-2">
-                      {course.desc}
-                    </p>
-                    <div className="mt-space-md p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg bg-tertiary-fixed text-tertiary flex items-center justify-center">
-                          <span className="material-symbols-outlined text-[16px]">{course.pillIcon}</span>
+                    <h3 className="course-card__title">{course.title}</h3>
+                    <p className="course-card__desc">{course.desc}</p>
+                    <div className="course-card__pill">
+                      <div className="course-card__pill-left">
+                        <div className="course-card__pill-icon">
+                          <span className="material-symbols-outlined mi-16">{course.pillIcon}</span>
                         </div>
-                        <div className="flex flex-col">
-                          <span className="font-label-caps text-label-caps uppercase text-on-surface-variant">
-                            {course.pillLabel}
-                          </span>
-                          <span className="font-label-md text-label-md font-semibold text-on-surface">{course.pillValue}</span>
+                        <div className="stack">
+                          <span className="course-card__pill-label">{course.pillLabel}</span>
+                          <span className="course-card__pill-value">{course.pillValue}</span>
                         </div>
                       </div>
-                      <span className={`font-label-md text-label-md font-bold ${course.xpColor} bg-tertiary-fixed/60 px-2 py-1 rounded-md`}>
-                        {course.xp}
-                      </span>
+                      <span className={`course-card__xp ${course.xpVariant}`}>{course.xp}</span>
                     </div>
                   </div>
 
-                  <div className="mt-space-lg pt-space-md flex items-center justify-between">
-                    <div className="flex flex-col">
-                      <span className="font-label-caps text-label-caps uppercase text-outline">Стоимость</span>
-                      <div className="flex items-baseline gap-1">
-                        <span className="font-headline-sm text-headline-sm text-on-surface font-bold">{course.price}</span>
-                        <span className="font-body-sm text-body-sm text-on-surface-variant">/мес</span>
+                  <div className="course-card__footer">
+                    <div className="stack">
+                      <span className="course-card__price-label">Стоимость</span>
+                      <div className="course-card__price-row">
+                        <span className="course-card__price">{course.price}</span>
+                        <span className="course-card__price-period">/мес</span>
                       </div>
-                      <span className="font-label-md text-label-md text-primary font-medium">{course.priceNote}</span>
+                      <span className="course-card__price-note">{course.priceNote}</span>
                     </div>
-                    <Link
-                      className="px-space-md py-2.5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg hover:bg-secondary transition-all active:scale-95 shadow-xs flex items-center gap-1.5"
-                      to="/register"
-                    >
+                    <Link className="course-card__cta" to="/register">
                       <span>Начать</span>
-                      <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                      <span className="material-symbols-outlined mi-18">arrow_forward</span>
                     </Link>
                   </div>
                 </div>
@@ -405,62 +363,55 @@ export default function Courses() {
             ))}
 
             {filteredCourses.length === 0 && (
-              <div className="col-span-full text-center py-space-xl text-on-surface-variant font-body-md text-body-md">
-                По вашему запросу ничего не найдено. Попробуйте изменить фильтры.
-              </div>
+              <div className="courses-empty">По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</div>
             )}
           </div>
 
-          <section className="mt-space-3xl relative rounded-3xl overflow-hidden bg-gradient-to-r from-primary via-secondary to-primary-container p-space-xl md:p-space-2xl text-on-primary shadow-lg">
-            <div className="absolute -right-16 -top-16 w-80 h-80 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-            <div className="absolute right-10 bottom-0 opacity-10 pointer-events-none hidden lg:block">
-              <span className="material-symbols-outlined text-[240px]">auto_stories</span>
+          <section className="courses-promo">
+            <div className="courses-promo__blob" />
+            <div className="courses-promo__watermark">
+              <span className="material-symbols-outlined mi-240">auto_stories</span>
             </div>
-            <div className="relative z-10 max-w-2xl flex flex-col items-start gap-space-md">
-              <div className="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-white/15 text-white backdrop-blur-md">
-                <span className="material-symbols-outlined text-[16px]">lightbulb</span>
-                <span className="font-label-caps text-label-caps uppercase tracking-wider">Индивидуальный трек</span>
+            <div className="courses-promo__content">
+              <div className="courses-promo__eyebrow">
+                <span className="material-symbols-outlined mi-16">lightbulb</span>
+                <span className="eyebrow-label">Индивидуальный трек</span>
               </div>
-              <h2 className="font-headline-xl text-headline-xl text-on-primary font-bold leading-tight">
-                Не знаете, с чего начать свой путь?
-              </h2>
-              <p className="font-body-lg text-body-lg text-white/90 leading-relaxed">
+              <h2 className="courses-promo__title">Не знаете, с чего начать свой путь?</h2>
+              <p className="courses-promo__desc">
                 Пройдите короткий 3-минутный тест на определение склонностей и получите персональный план обучения со
                 скидкой 20% на первую программу.
               </p>
-              <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
-                <button
-                  type="button"
-                  className="px-space-xl py-3.5 rounded-xl bg-surface-container-lowest text-primary font-label-lg text-label-lg font-bold hover:bg-surface-container-high transition-all shadow-md active:scale-95 flex items-center gap-2"
-                >
-                  <span className="material-symbols-outlined text-[20px]">assignment</span>
+              <div className="courses-promo__actions">
+                <button type="button" className="courses-promo__btn">
+                  <span className="material-symbols-outlined mi-20">assignment</span>
                   <span>Пройти тест профориентации</span>
                 </button>
-                <span className="font-label-md text-label-md text-white/80 flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[16px]">timelapse</span>
+                <span className="courses-promo__hint">
+                  <span className="material-symbols-outlined mi-16">timelapse</span>
                   Займет не более 3 минут
                 </span>
               </div>
             </div>
           </section>
 
-          <section className="mt-space-3xl">
-            <div className="text-center max-w-xl mx-auto mb-space-xl">
-              <span className="font-label-caps text-label-caps text-primary uppercase tracking-wider">Частые вопросы</span>
-              <h2 className="font-headline-lg text-headline-lg text-on-surface mt-1">Все, что нужно знать перед стартом</h2>
+          <section className="courses-faq">
+            <div className="courses-faq__head">
+              <span className="courses-faq__eyebrow">Частые вопросы</span>
+              <h2 className="courses-faq__title">Все, что нужно знать перед стартом</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+            <div className="courses-faq__grid">
               {FAQ.map((item) => (
-                <div key={item.question} className="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+                <div key={item.question} className="courses-faq-card">
                   <div>
-                    <div className={`w-12 h-12 rounded-xl ${item.iconBg} ${item.iconColor} flex items-center justify-center mb-space-md`}>
-                      <span className="material-symbols-outlined text-[24px]">{item.icon}</span>
+                    <div className={`courses-faq-card__icon ${item.iconVariant}`}>
+                      <span className="material-symbols-outlined mi-24">{item.icon}</span>
                     </div>
-                    <h3 className="font-headline-sm text-headline-sm text-on-surface mb-space-xs">{item.question}</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">{item.answer}</p>
+                    <h3 className="courses-faq-card__question">{item.question}</h3>
+                    <p className="courses-faq-card__answer">{item.answer}</p>
                   </div>
-                  <div className={`mt-space-md pt-space-md flex items-center gap-2 ${item.footColor} font-label-md text-label-md`}>
-                    <span className="material-symbols-outlined text-[18px]">{item.footIcon}</span>
+                  <div className={`courses-faq-card__foot ${item.footVariant}`}>
+                    <span className="material-symbols-outlined mi-18">{item.footIcon}</span>
                     <span>{item.footText}</span>
                   </div>
                 </div>

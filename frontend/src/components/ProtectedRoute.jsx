@@ -10,8 +10,8 @@ export default function ProtectedRoute({ children }) {
 
   if (isLoading) {
     return (
-      <div className="w-full min-h-screen flex items-center justify-center bg-surface">
-        <p className="font-body-md text-body-md text-on-surface-variant">Проверяем сессию…</p>
+      <div className="loading-screen">
+        <p className="loading-screen__text">Проверяем сессию…</p>
       </div>
     );
   }

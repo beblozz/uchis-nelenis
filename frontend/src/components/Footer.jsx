@@ -1,17 +1,16 @@
+
 export default function Footer() {
   return (
-    <footer className="w-full bg-surface-container-low">
-      <div className="max-w-[1280px] mx-auto px-gutter py-space-xl flex flex-col md:flex-row items-center justify-between gap-space-md">
-        <div className="flex flex-col gap-space-2xs text-center md:text-left">
-          <span className="font-headline-sm text-headline-sm text-primary">Учись-НеЛенись</span>
-          <p className="font-body-sm text-body-sm text-on-surface-variant">
-            © 2026 Учись-НеЛенись. Все права защищены.
-          </p>
+    <footer className="footer">
+      <div className="footer__inner">
+        <div className="footer__brand-block">
+          <span className="footer__brand">Учись-НеЛенись</span>
+          <p className="footer__copyright">© 2026 Учись-НеЛенись. Все права защищены.</p>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-space-lg">
-          <span className="font-body-sm text-body-sm text-on-surface-variant">Поддержка</span>
-          <span className="font-body-sm text-body-sm text-on-surface-variant">Правила платформы</span>
-          <span className="font-body-sm text-body-sm text-on-surface-variant">Политика конфиденциальности</span>
+        <div className="footer__links">
+          <span className="footer__link">Поддержка</span>
+          <span className="footer__link">Правила платформы</span>
+          <span className="footer__link">Политика конфиденциальности</span>
         </div>
       </div>
     </footer>
