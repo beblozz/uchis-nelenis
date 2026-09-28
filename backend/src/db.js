@@ -32,4 +32,22 @@ db.exec(`
   CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email_lower ON users (LOWER(email));
 `);
 
+// Таблица Refresh Token'ов (практическая работа №3 — JWT).
+// Хранится не сам токен, а его хеш (HMAC-SHA256 с REFRESH_TOKEN_SECRET),
+// поэтому даже утечка базы данных не даёт готовый токен для использования.
+db.exec(`
+  CREATE TABLE IF NOT EXISTS refresh_tokens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    token_hash TEXT NOT NULL UNIQUE,
+    expires_at TEXT NOT NULL,
+    revoked_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+`);
+
+db.exec(`
+  CREATE INDEX IF NOT EXISTS idx_refresh_tokens_user ON refresh_tokens (user_id);
+`);
+
 module.exports = db;

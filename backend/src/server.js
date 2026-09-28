@@ -3,12 +3,15 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 const session = require('express-session');
 const SqliteStoreFactory = require('better-sqlite3-session-store');
 
 const db = require('./db');
 const authRoutes = require('./authRoutes');
 const dashboardRoutes = require('./dashboardRoutes');
+const tokenRoutes = require('./tokenRoutes');       // Этап 2/4/5: JWT login/refresh/logout
+const profileRoutes = require('./profileRoutes');   // Этап 3: защищённый маршрут по Access Token
 
 const SqliteStore = SqliteStoreFactory(session);
 
@@ -24,10 +27,11 @@ app.set('trust proxy', 1);
 app.use(
   cors({
     origin: CORS_ORIGIN,
-    credentials: true, // нужно, чтобы браузер отправлял cookie сессии
+    credentials: true, // нужно, чтобы браузер отправлял cookie сессии/refresh token
   })
 );
 app.use(express.json());
+app.use(cookieParser()); // нужен для чтения httpOnly-cookie с Refresh Token
 
 app.use(
   session({
@@ -53,6 +57,12 @@ app.use(
 
 app.use('/api/auth', authRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+
+// Новая токенная (JWT) аутентификация — практическая работа №3.
+// Названия отличаются от /api/auth/*, чтобы не конфликтовать с уже
+// существующими сессионными маршрутами (см. README, раздел про JWT).
+app.use('/api/token', tokenRoutes);
+app.use('/api/profile', profileRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });

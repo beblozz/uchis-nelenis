@@ -1813,12 +1813,6 @@
   @apply text-tertiary;
 }
 
-/* ==========================================================================
-   Мелкие переиспользуемые утилиты (размеры иконок, layout-обёртки),
-   чтобы в JSX не оставалось ни одного «сырого» класса Tailwind
-   ========================================================================== */
-
-/* Размеры иконок Material Symbols */
 .mi-14 { @apply text-[14px]; }
 .mi-16 { @apply text-[16px]; }
 .mi-18 { @apply text-[18px]; }
@@ -1829,7 +1823,6 @@
 .mi-30 { @apply text-[30px]; }
 .mi-240 { @apply text-[240px]; }
 
-/* Цвета иконок */
 .icon-muted { @apply text-on-surface-variant; }
 .icon-outline { @apply text-outline; }
 .icon-primary { @apply text-primary; }
@@ -1838,12 +1831,10 @@
 .icon-tertiary-fixed { @apply text-tertiary-fixed; }
 .icon-tertiary-container { @apply text-tertiary-container; }
 
-/* Размеры инлайновых SVG-иконок (соцкнопки, спиннер и т.д.) */
 .icon-svg-16 { @apply w-4 h-4 fill-current; }
 .icon-svg-20 { @apply w-5 h-5 flex-shrink-0; }
 .icon-svg-28 { @apply w-7 h-7; }
 
-/* Спиннер загрузки в кнопке отправки формы */
 .spinner-icon { @apply animate-spin -ml-1 h-5 w-5 text-on-primary; }
 
 /* Общие layout-обёртки flex/grid */
