@@ -416,6 +416,27 @@
   @apply flex flex-col gap-space-md;
 }
 
+/* ПР4: блок адаптивной CAPTCHA (Cloudflare Turnstile) в форме входа */
+.captcha-block {
+  @apply flex flex-col gap-space-xs rounded-lg border border-outline-variant bg-surface-container-low p-space-sm;
+}
+
+.captcha-block__hint {
+  @apply flex items-start gap-2 text-body-sm font-body-sm text-on-surface-variant;
+}
+
+.captcha-block__hint-icon {
+  @apply text-primary shrink-0;
+}
+
+.captcha-block__widget {
+  @apply min-h-[65px];
+}
+
+.captcha-block__loading {
+  @apply text-body-sm font-body-sm text-on-surface-variant;
+}
+
 .login-forgot-link {
   @apply text-body-sm font-label-lg text-secondary/60 cursor-not-allowed;
 }
@@ -1813,6 +1834,12 @@
   @apply text-tertiary;
 }
 
+/* ==========================================================================
+   Мелкие переиспользуемые утилиты (размеры иконок, layout-обёртки),
+   чтобы в JSX не оставалось ни одного «сырого» класса Tailwind
+   ========================================================================== */
+
+/* Размеры иконок Material Symbols */
 .mi-14 { @apply text-[14px]; }
 .mi-16 { @apply text-[16px]; }
 .mi-18 { @apply text-[18px]; }
@@ -1823,6 +1850,7 @@
 .mi-30 { @apply text-[30px]; }
 .mi-240 { @apply text-[240px]; }
 
+/* Цвета иконок */
 .icon-muted { @apply text-on-surface-variant; }
 .icon-outline { @apply text-outline; }
 .icon-primary { @apply text-primary; }
@@ -1831,10 +1859,12 @@
 .icon-tertiary-fixed { @apply text-tertiary-fixed; }
 .icon-tertiary-container { @apply text-tertiary-container; }
 
+/* Размеры инлайновых SVG-иконок (соцкнопки, спиннер и т.д.) */
 .icon-svg-16 { @apply w-4 h-4 fill-current; }
 .icon-svg-20 { @apply w-5 h-5 flex-shrink-0; }
 .icon-svg-28 { @apply w-7 h-7; }
 
+/* Спиннер загрузки в кнопке отправки формы */
 .spinner-icon { @apply animate-spin -ml-1 h-5 w-5 text-on-primary; }
 
 /* Общие layout-обёртки flex/grid */

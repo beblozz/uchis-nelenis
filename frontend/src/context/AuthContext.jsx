@@ -25,8 +25,10 @@ export function AuthProvider({ children }) {
     })();
   }, [refresh]);
 
-  const login = useCallback(async (login, password) => {
-    const data = await api.login({ login, password });
+  const login = useCallback(async (login, password, captchaToken) => {
+    const payload = { login, password };
+    if (captchaToken) payload.captchaToken = captchaToken;
+    const data = await api.login(payload);
     setUser(data.user);
     return data.user;
   }, []);

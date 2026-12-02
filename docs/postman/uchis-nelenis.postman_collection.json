@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Учись-НеЛенись — вход, JWT, защита от перебора",
+    "description": "Коллекция запросов к API (практические работы №3 и №4). Перед запуском: backend на http://localhost:4000, тестовые ключи Turnstile в .env. Переменная captchaToken содержит токен, который выдаёт виджет с ОФИЦИАЛЬНЫМ ТЕСТОВЫМ sitekey Cloudflare (1x00000000000000000000AA); с боевыми ключами он не принимается.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "login", "value": "student" },
+    { "key": "password", "value": "введите-пароль" },
+    { "key": "captchaToken", "value": "XXXX.DUMMY.TOKEN.XXXX" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Служебное",
+      "item": [
+        {
+          "name": "Проверка сервера",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+        },
+        {
+          "name": "Публичный sitekey CAPTCHA",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/captcha-config",
+            "description": "Возвращает только публичный sitekey. Секретный ключ клиенту не передаётся."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Сессионный вход (веб-форма)",
+      "item": [
+        {
+          "name": "Вход без CAPTCHA",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\"\n}" },
+            "description": "401 — неверные данные (единое сообщение); 403 + captchaRequired — нужна CAPTCHA; 429 — лимит частоты или временное ограничение."
+          }
+        },
+        {
+          "name": "Вход с токеном CAPTCHA",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\",\n  \"captchaToken\": \"{{captchaToken}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Личный кабинет (по cookie сессии)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/dashboard" }
+        },
+        {
+          "name": "Выход",
+          "request": { "method": "POST", "url": "{{baseUrl}}/api/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Токенный вход (JWT)",
+      "item": [
+        {
+          "name": "Вход и выдача токенов",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('accessToken', data.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', data.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/token/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\",\n  \"captchaToken\": \"{{captchaToken}}\"\n}"
+            },
+            "description": "Тот же лимит частоты (общий с /api/auth/login), тот же счётчик ошибок и CAPTCHA. Поле captchaToken учитывается, только если сервер требует CAPTCHA."
+          }
+        },
+        {
+          "name": "Профиль по Access Token",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/profile"
+          }
+        },
+        {
+          "name": "Обновление токенов",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json();",
+                  "  pm.collectionVariables.set('accessToken', data.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', data.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/token/refresh",
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }
+          }
+        },
+        {
+          "name": "Выход (отзыв Refresh Token)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/token/logout",
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}

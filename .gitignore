@@ -1,0 +1,11 @@
+# Зависимости и сборка
+node_modules/
+dist/
+
+# Локальные данные, журналы и секреты — не попадают в репозиторий
+backend/data/
+backend/logs/
+backend/.env
+backend/security-check-output.txt
+*.log
+.env

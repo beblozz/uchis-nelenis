@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { api } from '../api/client';
+import TurnstileWidget from '../components/TurnstileWidget';
 
 export default function Login() {
   const { login } = useAuth();
@@ -15,20 +17,44 @@ export default function Login() {
   const [status, setStatus] = useState('idle'); // idle | loading | success
   const [socialNotice, setSocialNotice] = useState('');
 
+  // ПР4: адаптивная CAPTCHA. Нужна ли она — решает СЕРВЕР (поле captchaRequired
+  // в ответе после трёх неудачных попыток); браузер только показывает виджет.
+  const [captchaRequired, setCaptchaRequired] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState('');
+  const [captchaKey, setCaptchaKey] = useState(0); // смена ключа = новый виджет
+  const [siteKey, setSiteKey] = useState('');
+
+  useEffect(() => {
+    if (!captchaRequired || siteKey) return;
+    api
+      .captchaConfig()
+      .then((cfg) => setSiteKey(cfg.siteKey))
+      .catch(() => setError('Не удалось загрузить проверку CAPTCHA. Обновите страницу'));
+  }, [captchaRequired, siteKey]);
+
   const redirectTo =
     location.state?.from && location.state.from !== '/login' ? location.state.from : '/dashboard';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    if (captchaRequired && !captchaToken) {
+      // Подсказка для пользователя; настоящая проверка всё равно на сервере
+      setError('Подтвердите, что вы не робот, — отметьте проверку CAPTCHA');
+      return;
+    }
     setStatus('loading');
     try {
-      await login(email, password);
+      await login(email, password, captchaRequired ? captchaToken : undefined);
       setStatus('success');
       setTimeout(() => navigate(redirectTo, { replace: true }), 400);
     } catch (err) {
       setStatus('idle');
       setError(err.message || 'Не удалось войти');
+      if (err.captchaRequired) setCaptchaRequired(true);
+      // Токен Turnstile одноразовый: после любой неудачной попытки нужен новый
+      setCaptchaToken('');
+      setCaptchaKey((k) => k + 1);
     }
   };
 
@@ -130,6 +156,25 @@ export default function Login() {
                   </button>
                 </div>
               </div>
+
+              {captchaRequired && (
+                <div className="captcha-block">
+                  <p className="captcha-block__hint">
+                    <span className="material-symbols-outlined mi-20 captcha-block__hint-icon">verified_user</span>
+                    <span>Было несколько неудачных попыток входа. Подтвердите, что вы не робот.</span>
+                  </p>
+                  {siteKey ? (
+                    <TurnstileWidget
+                      key={captchaKey}
+                      siteKey={siteKey}
+                      onToken={setCaptchaToken}
+                      onError={setError}
+                    />
+                  ) : (
+                    <p className="captcha-block__loading">Загрузка проверки…</p>
+                  )}
+                </div>
+              )}
 
               <div className="login-remember-row">
                 <label className="login-remember-label">

@@ -21,6 +21,9 @@ async function request(path, options = {}) {
     const error = new Error((data && data.message) || 'Произошла ошибка запроса');
     error.status = res.status;
     error.errors = data && data.errors;
+    // ПР4: сервер сообщает, нужна ли CAPTCHA и ограничен ли вход
+    error.captchaRequired = Boolean(data && data.captchaRequired);
+    error.locked = Boolean(data && data.locked);
     throw error;
   }
 
@@ -34,5 +37,6 @@ export const api = {
     request('/auth/login', { method: 'POST', body: JSON.stringify(payload) }),
   logout: () => request('/auth/logout', { method: 'POST' }),
   me: () => request('/auth/me', { method: 'GET' }),
+  captchaConfig: () => request('/auth/captcha-config', { method: 'GET' }),
   dashboard: () => request('/dashboard', { method: 'GET' }),
 };

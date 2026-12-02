@@ -1,6 +1,9 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const users = require('./users');
+const loginRateLimiter = require('./loginRateLimiter');
+const { attemptLogin, sendLoginFailure } = require('./loginService');
+const { getPublicConfig } = require('./captcha');
 
 const router = express.Router();
 
@@ -58,32 +61,34 @@ router.post('/register', (req, res) => {
   return res.status(201).json({ user: users.toPublicUser(user) });
 });
 
-// POST /api/auth/login — вход по логину/email и паролю
-router.post('/login', (req, res) => {
-  const login = (req.body.login || '').trim();
-  const password = req.body.password || '';
+// GET /api/auth/captcha-config — публичный sitekey для виджета CAPTCHA.
+// Секретный ключ клиенту никогда не передаётся.
+router.get('/captcha-config', (req, res) => {
+  res.json(getPublicConfig());
+});
 
-  if (!login || !password) {
-    return res.status(400).json({ message: 'Введите логин (или email) и пароль' });
+// POST /api/auth/login — вход по логину/email и паролю (веб-форма).
+// Защищён лимитом частоты, счётчиком ошибок, адаптивной CAPTCHA и
+// временным ограничением — та же политика, что у /api/token/login.
+router.post('/login', loginRateLimiter, async (req, res, next) => {
+  try {
+    const result = await attemptLogin({
+      login: req.body.login,
+      password: req.body.password,
+      captchaToken: req.body.captchaToken || req.body['cf-turnstile-response'],
+      ip: req.ip,
+      route: '/api/auth/login',
+    });
+
+    if (!result.ok) {
+      return sendLoginFailure(res, result);
+    }
+
+    req.session.userId = result.user.id;
+    return res.json({ user: users.toPublicUser(result.user) });
+  } catch (err) {
+    return next(err);
   }
-
-  const user = login.includes('@') ? users.getByEmail(login) : users.getByUsername(login);
-
-  // Намеренно не уточняем, что именно неверно — логин или пароль
-  const invalidCredentials = () =>
-    res.status(401).json({ message: 'Неверный логин или пароль' });
-
-  if (!user) {
-    return invalidCredentials();
-  }
-
-  const passwordMatches = bcrypt.compareSync(password, user.password_hash);
-  if (!passwordMatches) {
-    return invalidCredentials();
-  }
-
-  req.session.userId = user.id;
-  return res.json({ user: users.toPublicUser(user) });
 });
 
 // POST /api/auth/logout — завершение сеанса

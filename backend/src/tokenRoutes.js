@@ -1,7 +1,8 @@
 const express = require('express');
-const bcrypt = require('bcryptjs');
 const users = require('./users');
 const refreshTokens = require('./refreshTokens');
+const loginRateLimiter = require('./loginRateLimiter');
+const { attemptLogin, sendLoginFailure } = require('./loginService');
 const {
   createAccessToken,
   generateRefreshTokenValue,
@@ -57,36 +58,37 @@ function extractRefreshToken(req) {
 // Используется ТА ЖЕ база пользователей и ТА ЖЕ функция проверки пароля
 // (bcrypt.compareSync), что и в сессионном /api/auth/login — фиктивный
 // пользователь внутри обработчика не создаётся.
-router.post('/login', (req, res) => {
-  const login = (req.body.login || '').trim();
-  const password = req.body.password || '';
+// Практическая работа №4: маршрут защищён ТЕМ ЖЕ limiter'ом (общий счётчик
+// с /api/auth/login) и той же функцией attemptLogin — прямой запрос к API
+// без страницы проходит те же серверные ограничения, что и веб-форма.
+router.post('/login', loginRateLimiter, async (req, res, next) => {
+  try {
+    const result = await attemptLogin({
+      login: req.body.login,
+      password: req.body.password,
+      captchaToken: req.body.captchaToken || req.body['cf-turnstile-response'],
+      ip: req.ip,
+      route: '/api/token/login',
+    });
 
-  if (!login || !password) {
-    return res.status(400).json({ message: 'Введите логин (или email) и пароль' });
+    if (!result.ok) {
+      return sendLoginFailure(res, result);
+    }
+
+    const { accessToken, rawRefreshToken } = issueTokenPair(res, result.user);
+
+    return res.json({
+      accessToken,
+      // Возвращаем и в теле ответа — удобно для Postman/Insomnia, где cookie
+      // между запросами нужно передавать вручную. В браузере она уже
+      // установлена как httpOnly-cookie и дублировать её незачем.
+      refreshToken: rawRefreshToken,
+      tokenType: 'Bearer',
+      expiresIn: ACCESS_TOKEN_TTL,
+    });
+  } catch (err) {
+    return next(err);
   }
-
-  const user = login.includes('@') ? users.getByEmail(login) : users.getByUsername(login);
-
-  // Единое сообщение для "нет такого пользователя" и "неверный пароль" —
-  // не раскрываем, существует ли учётная запись.
-  const invalidCredentials = () => res.status(401).json({ message: 'Неверный логин или пароль' });
-
-  if (!user) return invalidCredentials();
-
-  const passwordMatches = bcrypt.compareSync(password, user.password_hash);
-  if (!passwordMatches) return invalidCredentials();
-
-  const { accessToken, rawRefreshToken } = issueTokenPair(res, user);
-
-  return res.json({
-    accessToken,
-    // Возвращаем и в теле ответа — удобно для Postman/Insomnia, где cookie
-    // между запросами нужно передавать вручную. В браузере она уже
-    // установлена как httpOnly-cookie и дублировать её незачем.
-    refreshToken: rawRefreshToken,
-    tokenType: 'Bearer',
-    expiresIn: ACCESS_TOKEN_TTL,
-  });
 });
 
 // POST /api/token/refresh — ротация: старый Refresh Token отзывается,

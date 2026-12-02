@@ -1,12 +1,13 @@
 {
   "name": "uchis-nelenis-backend",
   "version": "1.0.0",
-  "description": "Backend: регистрация, вход, сессии, БД SQLite",
+  "description": "Backend: регистрация, вход, сессии, JWT, защита входа от перебора и CAPTCHA",
   "type": "commonjs",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "node src/server.js"
+    "dev": "node src/server.js",
+    "security-check": "node scripts/security-check.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -16,6 +17,7 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
+    "express-rate-limit": "^8.7.5",
     "express-session": "^1.18.0",
     "jsonwebtoken": "^9.0.3"
   }

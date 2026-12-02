@@ -50,4 +50,20 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_refresh_tokens_user ON refresh_tokens (user_id);
 `);
 
+// Учёт неудачных попыток входа (практическая работа №4 — защита от перебора).
+// Вынесено в отдельную таблицу, чтобы не менять таблицу users.
+// subject_key: 'user:<id>' для существующей учётной записи или
+// 'login:<логин>' для несуществующего — см. loginAttempts.js.
+db.exec(`
+  CREATE TABLE IF NOT EXISTS login_attempts (
+    subject_key TEXT PRIMARY KEY,
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    failed_login_count INTEGER NOT NULL DEFAULT 0,
+    failed_window_started_at TEXT,
+    captcha_required_until TEXT,
+    locked_until TEXT,
+    last_failed_login_at TEXT
+  );
+`);
+
 module.exports = db;

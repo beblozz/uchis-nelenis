@@ -10,8 +10,9 @@ const SqliteStoreFactory = require('better-sqlite3-session-store');
 const db = require('./db');
 const authRoutes = require('./authRoutes');
 const dashboardRoutes = require('./dashboardRoutes');
-const tokenRoutes = require('./tokenRoutes');       // Этап 2/4/5: JWT login/refresh/logout
-const profileRoutes = require('./profileRoutes');   // Этап 3: защищённый маршрут по Access Token
+const tokenRoutes = require('./tokenRoutes');       // ПР3: JWT login/refresh/logout
+const profileRoutes = require('./profileRoutes');   // ПР3: защищённый маршрут по Access Token
+const { describePolicy } = require('./securityPolicy'); // ПР4: политика защиты входа
 
 const SqliteStore = SqliteStoreFactory(session);
 
@@ -22,7 +23,17 @@ const CORS_ORIGIN = process.env.CORS_ORIGIN || 'http://localhost:5173';
 const SESSION_SECRET = process.env.SESSION_SECRET || 'change-me-in-.env-file';
 const isProduction = process.env.NODE_ENV === 'production';
 
-app.set('trust proxy', 1);
+// Практическая работа №4: заголовку X-Forwarded-For по умолчанию НЕ доверяем —
+// иначе клиент мог бы подставить любой IP и обойти лимит попыток входа.
+// Если приложение реально работает за обратным прокси (nginx и т.п.), задайте
+// TRUST_PROXY по документации Express: число доверенных прокси (например, 1)
+// или их адреса/подсети (например, loopback). См. https://expressjs.com/en/guide/behind-proxies.html
+function parseTrustProxy(value) {
+  if (value === undefined || value === '' || value === 'false') return false;
+  if (/^\d+$/.test(value)) return Number(value);
+  return value; // 'loopback', '10.0.0.1', 'loopback, 10.0.0.0/8' и т.п.
+}
+app.set('trust proxy', parseTrustProxy(process.env.TRUST_PROXY));
 
 app.use(
   cors({
@@ -80,4 +91,5 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Backend запущен: http://localhost:${PORT}`);
+  console.log('Политика защиты входа:', describePolicy());
 });
